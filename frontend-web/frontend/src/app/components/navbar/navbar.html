@@ -1,0 +1,14 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">📚 Plateforme Audio</a>
+    
+    <div class="d-flex align-items-center">
+      <span class="text-light me-3" *ngIf="username">Bonjour, {{ username }}</span>
+      
+      <a class="btn btn-outline-light me-2" routerLink="/" routerLinkActive="active">Upload</a>
+      <a class="btn btn-outline-light me-2" routerLink="/books" routerLinkActive="active">Mes Livres</a>
+      
+      <button class="btn btn-danger" (click)="logout()">Déconnexion</button>
+    </div>
+  </div>
+</nav>

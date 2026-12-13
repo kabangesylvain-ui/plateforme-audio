@@ -1,0 +1,46 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Fichiers de test
+*.pdf
+image/
+
+# Backend (Java)
+backend/target/
+backend/build/
+backend/.gradle/
+backend/uploads/
+backend/.mvn/
+!backend/.mvn/wrapper/maven-wrapper.jar
+
+# Frontend (Node/Angular)
+frontend-web/node_modules/
+frontend-web/dist/
+frontend-web/.angular/
+frontend-web/frontend/node_modules/
+frontend-web/frontend/dist/
+frontend-web/frontend/.angular/
+
+# Mobile (Flutter)
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/plateforme_mobile/build/
+mobile/plateforme_mobile/.dart_tool/
+mobile/plateforme_mobile/.flutter-plugins
+
+# Python (AI)
+ai-service/__pycache__/
+ai-service/venv/
+ai-service/.env
+ai-service/temp_files/
+
+# Infrastructure
+infrastructure/*.log

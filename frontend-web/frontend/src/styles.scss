@@ -1,0 +1,44 @@
+/* You can add global styles to this file, and also import other style files */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* Animation de fondu pour les éléments (utilisée dans les composants) */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Style global pour le body (optionnel, pour un fond légèrement gris) */
+body {
+  background-color: #f8f9fa;  
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Amélioration de la navbar */
+.navbar {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Style pour les cartes (global) */
+.card {
+  border-radius: 10px;
+  border: none;
+}
+
+/* Style pour les boutons (optionnel) */
+.btn {
+  border-radius: 8px;
+}
+
+/* Style pour les lecteurs audio */
+audio {
+  outline: none;
+  border-radius: 20px;
+  
+  &::-webkit-media-controls-panel {
+    background-color: #ffffff;
+  }
+}   

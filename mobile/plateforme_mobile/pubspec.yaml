@@ -1,0 +1,38 @@
+name: plateforme_mobile
+description: "Application mobile de la plateforme de livres audio."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Icônes iOS
+  cupertino_icons: ^1.0.8
+
+  # HTTP et API
+  http: ^1.2.0
+
+  # Authentification Keycloak (adapté pour le Web)
+  flutter_appauth: ^7.0.0
+
+  # Sélection de fichiers (PDF)
+  file_picker: ^8.0.0
+
+  # Lecture audio
+  just_audio: ^0.9.36
+
+  # Stockage sécurisé (pour les tokens)
+  flutter_secure_storage: ^9.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

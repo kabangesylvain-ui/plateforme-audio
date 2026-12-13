@@ -1,0 +1,46 @@
+<div class="container mt-5">
+  <h1 class="text-center mb-4">📖 Convertir un PDF en Livre Audio</h1>
+  
+  <div class="card p-4 shadow-sm">
+    <div class="mb-3">
+      <label for="fileInput" class="form-label">Choisissez un fichier PDF :</label>
+      <input type="file" class="form-control" id="fileInput" (change)="onFileSelected($event)" accept=".pdf">
+    </div>
+
+    <div class="mb-3">
+      <label for="voiceSelect" class="form-label">Choisissez la voix :</label>
+      <select class="form-select" id="voiceSelect" [(ngModel)]="selectedVoice">
+        <option value="fr-FR-DeniseNeural">Français (Denise)</option>
+        <option value="fr-FR-HenriNeural">Français (Henri)</option>
+        <option value="en-US-JennyNeural">Anglais (Jenny)</option>
+        <option value="en-US-GuyNeural">Anglais (Guy)</option>
+        <option value="es-ES-ElviraNeural">Espagnol (Elvira)</option>
+        <option value="es-ES-AlvaroNeural">Espagnol (Alvaro)</option>
+        <option value="de-DE-KatjaNeural">Allemand (Katja)</option>
+        <option value="de-DE-ConradNeural">Allemand (Conrad)</option>
+        <option value="it-IT-ElsaNeural">Italien (Elsa)</option>
+        <option value="it-IT-DiegoNeural">Italien (Diego)</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="langSelect" class="form-label">Langue de traduction :</label>
+      <select class="form-select" id="langSelect" [(ngModel)]="targetLanguage">
+        <option value="fr">Français (original)</option>
+        <option value="en">Anglais</option>
+        <option value="es">Espagnol</option>
+        <option value="de">Allemand</option>
+        <option value="it">Italien</option>
+      </select>
+    </div>
+    
+    <button class="btn btn-primary w-100" (click)="uploadFile()" [disabled]="!selectedFile || isUploading">
+      <span *ngIf="isUploading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+      {{ isUploading ? 'Conversion en cours...' : 'Convertir en Audio' }}
+    </button>
+
+    <div *ngIf="message" class="alert alert-info mt-3 animate-fade-in">
+      {{ message }}
+    </div>
+  </div>
+</div>
