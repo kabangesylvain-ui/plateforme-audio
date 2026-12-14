@@ -1,262 +1,493 @@
-# 🎧 Plateforme Audio - Livres Audio Multilingues
+<div align="center">
 
-> **Une solution complète de conversion PDF → Audio avec traduction automatique et synthèse vocale.**
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6a11cb,100:2575fc&height=200&section=header&text=Plateforme%20Audio&fontSize=54&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Convertir%20un%20PDF%20en%20livre%20audio%20multilingue&descSize=19&descAlignY=60" alt="Bannière Plateforme Audio" width="100%">
 
-![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
-![Angular](https://img.shields.io/badge/Angular-20-DD0031?style=for-the-badge&logo=angular&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?style=for-the-badge&logo=flutter&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.100-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![Keycloak](https://img.shields.io/badge/Keycloak-24-4A90E2?style=for-the-badge&logo=keycloak&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=20&pause=1200&color=2575FC&center=true&vCenter=true&width=800&lines=PDF+%E2%86%92+texte+%E2%86%92+traduction+%E2%86%92+voix+neuronale;Spring+Boot+%C2%B7+FastAPI+%C2%B7+Angular+%C2%B7+Flutter;Authentification+Keycloak+(OAuth2%2FJWT);Web+et+mobile+%C2%B7+5+langues" alt="Texte animé">
 
-![Bannière](image/plateforme.png)
+<br>
+
+![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2-6DB33F?logo=springboot&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-20-DD0031?logo=angular&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-316192?logo=postgresql&logoColor=white)
+![Keycloak](https://img.shields.io/badge/Keycloak-24-4A90E2?logo=keycloak&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+
+**Projet Master 2 · Architecture microservices · Web et mobile**
+
+*Transformer n'importe quel document PDF en livre audio, dans la langue et avec la voix de son choix.*
+
+<img src="image/languevraie.png" alt="Interface de conversion PDF vers livre audio" width="88%">
+
+</div>
+
+---
+
+> **En 30 secondes.** Une plateforme **microservices** : l'utilisateur se connecte (Keycloak), dépose un **PDF**, choisit une **voix** et une **langue de traduction**, et reçoit un **livre audio découpé en chapitres**, écoutable dans le navigateur ou sur mobile. Six briques communiquent entre elles : **Spring Boot** (API sécurisée), **FastAPI** (extraction PDF, traduction, synthèse vocale), **Angular** (web), **Flutter** (mobile), **PostgreSQL** et **Keycloak**.
 
 ---
 
 ## 📑 Table des matières
 
-1. [Objectifs du projet](#-objectifs-du-projet)
-2. [Description du projet](#-description-du-projet)
-3. [Avantages et valeur ajoutée](#-avantages-et-valeur-ajoutée)
-4. [Architecture technique](#-architecture-technique)
-5. [Modèle de données](#-modèle-de-données)
-6. [Aperçu de l'application (captures d'écran analysées)](#-aperçu-de-lapplication-captures-décran-analysées)
-7. [Résultats et interprétations](#-résultats-et-interprétations)
-8. [Installation et lancement](#-installation-et-lancement)
-9. [Technologies utilisées](#-technologies-utilisées)
-10. [Auteur et licence](#-auteur-et-licence)
+| | Section | | Section |
+|---|---------|---|---------|
+| 1 | [Contexte et objectif](#-contexte-et-objectif) | 8 | [Contrôle de cohérence](#-contrôle-de-cohérence) |
+| 2 | [Le problème central](#-le-problème-central) | 9 | [Analyse critique](#-analyse-critique) |
+| 3 | [Description du projet](#-description-du-projet) | 10 | [Installation et lancement](#-installation-et-lancement) |
+| 4 | [Architecture](#️-architecture) | 11 | [Structure du projet](#-structure-du-projet) |
+| 5 | [Modèle de données](#️-modèle-de-données) | 12 | [Technologies](#-technologies) |
+| 6 | [Démonstration commentée](#-démonstration-commentée) | 13 | [Compétences démontrées](#-compétences-démontrées) |
+| 7 | [Ce que les captures démontrent](#-ce-que-les-captures-démontrent) | 14 | [Limites et perspectives](#-limites-et-perspectives) |
 
 ---
 
-## 🎯 Objectifs du projet
+## 🎯 Contexte et objectif
 
-L'objectif est de **démocratiser l'accès à la lecture** en transformant tout document PDF en livre audio multilingue. Ce projet répond à plusieurs besoins :
+Beaucoup de contenus utiles (cours, rapports, manuels) n'existent qu'en PDF, un format peu pratique pour les personnes **malvoyantes ou dyslexiques**, pour celles qui veulent **écouter en déplacement**, ou pour celles qui lisent **dans une autre langue** que celle du document.
 
-- **Accessibilité** : Permettre aux personnes malvoyantes ou dyslexiques d'accéder au contenu.
-- **Multilingue** : Traduire et lire un document dans 5 langues (Français, Anglais, Espagnol, Allemand, Italien).
-- **Personnalisation** : Choisir la voix (masculine/féminine) et la langue de destination.
-- **Portabilité** : Disponible sur Web (Angular) et Mobile (Flutter).
+**Objectif :** permettre à n'importe quel utilisateur de convertir un PDF en livre audio multilingue, depuis le web ou un téléphone, avec une authentification sérieuse et une architecture facile à faire évoluer.
 
----
+| # | Objectif spécifique |
+|---|---------------------|
+| 1 | **Accessibilité** : rendre un document lisible à l'oreille |
+| 2 | **Multilingue** : traduire puis lire le texte en français, anglais, espagnol, allemand ou italien |
+| 3 | **Personnalisation** : choisir la voix et la langue de destination |
+| 4 | **Portabilité** : une application web (Angular) et une application mobile (Flutter) |
+| 5 | **Sécurité** : déléguer l'authentification à un standard (Keycloak, OAuth2/JWT) |
+| 6 | **Reproductibilité** : une infrastructure lançable avec Docker Compose |
+
+## 🧩 Le problème central
+
+> **Comment automatiser, de bout en bout, la conversion d'un document en livre audio traduit, tout en gardant une architecture sécurisée, modulaire et utilisable sur plusieurs plateformes ?**
+
+| Difficulté | Pourquoi c'est difficile | Réponse apportée |
+|------------|--------------------------|------------------|
+| **Plusieurs technologies** | Java, Python, TypeScript et Dart doivent coopérer | Microservices indépendants communiquant par API REST |
+| **Documents longs** | Un PDF entier est trop volumineux pour une seule synthèse vocale | Découpage en chapitres, un fichier audio par chapitre |
+| **Chaîne de traitement** | Extraction, traduction et voix sont trois métiers différents | Service Python dédié (PyMuPDF, Deep-Translator, Edge-TTS) |
+| **Sécurité** | Gérer soi-même des mots de passe est risqué | Keycloak (OAuth2/JWT) : l'application ne voit jamais les mots de passe |
+| **Deux clients** | Web et mobile doivent partager la même API | Un backend unique, deux clients (Angular et Flutter) |
+| **Déploiement** | Plusieurs services à installer et configurer | Infrastructure (base de données, Keycloak) lancée avec Docker Compose |
+| **Cohérence voix / langue** | Une voix anglaise qui lit du français est inintelligible | Point identifié et à corriger (voir l'analyse critique) |
 
 ## 📖 Description du projet
 
-La plateforme est une **architecture microservices** composée de :
+| Brique | Rôle | Technologie |
+|--------|------|-------------|
+| **Backend** | API REST sécurisée, gestion des livres et des utilisateurs | Spring Boot (Java 17), Spring Security, JPA |
+| **Service IA** | Extraction du texte, traduction, synthèse vocale | FastAPI, PyMuPDF, Deep-Translator, Edge-TTS |
+| **Frontend web** | Interface utilisateur | Angular 20, Bootstrap, Keycloak Angular |
+| **Mobile** | Application Android / iOS / web | Flutter, Flutter AppAuth, Just Audio |
+| **Base de données** | Livres, chapitres, utilisateurs | PostgreSQL 16 |
+| **Authentification** | Comptes, jetons, rôles | Keycloak 24 |
 
-- **Un backend Spring Boot** (API REST sécurisée par Keycloak).
-- **Un frontend Angular** (interface web).
-- **Une application mobile Flutter** (version mobile).
-- **Un service IA en Python** (FastAPI) pour l'extraction PDF, la traduction et la synthèse vocale.
-- **Une base de données PostgreSQL** pour stocker les livres et les utilisateurs.
-- **Keycloak** pour l'authentification OAuth2/JWT.
+Le flux tient en une phrase : **l'utilisateur dépose un PDF, le backend le confie au service Python, qui en extrait le texte, le traduit si besoin, le découpe en chapitres et le convertit en audio ; les fichiers sont sauvegardés et les métadonnées enregistrées en base.**
 
-Le flux est simple : l'utilisateur upload un PDF → le backend l'envoie au service Python → le texte est extrait, traduit (si nécessaire), découpé en chapitres, et converti en audio via **Edge-TTS**. Les fichiers audio sont sauvegardés, et les métadonnées (titre, chapitre, utilisateur) sont stockées en base.
+## 🏗️ Architecture
 
----
+```mermaid
+sequenceDiagram
+    actor U as Utilisateur
+    participant C as Client<br/>Angular / Flutter
+    participant K as Keycloak
+    participant B as Backend<br/>Spring Boot :8082
+    participant A as Service IA<br/>FastAPI :8000
+    participant D as PostgreSQL
 
-## 💡 Avantages et valeur ajoutée
-
-| Avantage | Description |
-|----------|-------------|
-| **Gain de temps** | Conversion automatique en quelques secondes. |
-| **Qualité audio** | Voix naturelles (Edge-TTS) de haute qualité. |
-| **Multilingue** | Traduction automatique avant synthèse. |
-| **Sécurité** | Authentification Keycloak (OAuth2/JWT). |
-| **Évolutivité** | Architecture microservices (facile à étendre). |
-| **Expérience utilisateur** | Interface intuitive (Angular/Flutter) avec lecteur audio intégré. |
-
----
-
-## 🏗️ Architecture technique
-
-L'architecture est basée sur des **microservices indépendants** :
+    U->>C: Ouvre l'application
+    C->>K: Redirection vers la connexion
+    K-->>C: Jeton JWT
+    U->>C: Dépose un PDF, choisit voix et langue
+    C->>B: Envoi du PDF (jeton JWT)
+    B->>A: PDF, voix, langue
+    A->>A: Extraction du texte (PyMuPDF)
+    A->>A: Traduction (Deep-Translator)
+    A->>A: Découpage en chapitres
+    A->>A: Synthèse vocale (Edge-TTS)
+    A-->>B: Fichiers audio et chapitres
+    B->>D: Enregistre le livre et les chapitres
+    B-->>C: « Livre sauvegardé avec 2 chapitres ! »
+```
 
 | Service | Technologie | Port | Rôle |
-|---------|-------------|------|------|
-| **Backend** | Spring Boot (Java 17) | 8082 | API REST, gestion des livres et utilisateurs |
-| **Frontend Web** | Angular 20 | 4200 | Interface utilisateur web |
-| **Service IA** | Python 3.10 (FastAPI) | 8000 | Extraction PDF, traduction, synthèse vocale |
-| **Mobile** | Flutter | - | Application mobile (Web/Android/iOS) |
+|---------|-------------|:----:|------|
+| **Backend** | Spring Boot | 8082 | API REST, gestion des livres et des utilisateurs |
+| **Frontend web** | Angular 20 | 4200 | Interface utilisateur |
+| **Service IA** | FastAPI (Python 3.10) | 8000 | Extraction PDF, traduction, synthèse vocale |
+| **Keycloak** | Keycloak 24 | 8081 | Comptes et jetons |
 | **Base de données** | PostgreSQL 16 | 5432 | Stockage des données |
-| **Authentification** | Keycloak 24 | 8081 | Gestion des utilisateurs et des tokens |
-
----
+| **Mobile** | Flutter | n/a | Client Android / iOS / web |
 
 ## 🗄️ Modèle de données
 
-Le modèle relationnel est simple mais efficace :
+```mermaid
+erDiagram
+    USER ||--o{ BOOK : possede
+    BOOK ||--o{ CHAPTER : contient
+    USER {
+        long id
+        string email
+        string username
+    }
+    BOOK {
+        long id
+        string title
+        string originalLanguage
+        long user_id
+    }
+    CHAPTER {
+        long id
+        string title
+        string audioUrl
+        int chapterOrder
+        long book_id
+    }
+```
 
-- **User** (id, email, username)
-- **Book** (id, title, originalLanguage, user_id)
-- **Chapter** (id, title, audioUrl, chapterOrder, book_id)
+Un utilisateur possède plusieurs livres, et un livre contient plusieurs chapitres ordonnés (`chapterOrder`), chacun associé à un fichier audio (`audioUrl`).
 
-Un utilisateur peut avoir plusieurs livres, et un livre contient plusieurs chapitres.
+## 📸 Démonstration commentée
 
----
+Les captures suivent le parcours réel d'un utilisateur : **connexion → dépôt → options → résultat → bibliothèque → mobile**, puis les coulisses (**Keycloak, Docker, Angular**). Chacune est expliquée : ce qu'on **observe**, ce que ça **démontre**, et ce qu'il **reste à corriger**.
 
-## 📸 Aperçu de l'application (captures d'écran analysées)
+### Étape 1 · Connexion sécurisée (Keycloak)
 
-### 1. Page d'accueil (Upload)
-![Page d'accueil](image/home.png)
+<p align="center">
+  <img src="image/login.png" alt="Page de connexion Keycloak" width="85%">
+</p>
 
-**Analyse** : L'interface est épurée et intuitive. L'utilisateur peut choisir un PDF, sélectionner une voix (parmi 10 disponibles) et une langue de traduction (5 langues). Le bouton "Convertir en Audio" est mis en évidence.  
-**Interprétation** : Cette page a été conçue pour minimiser les clics et maximiser la compréhension immédiate des fonctionnalités.
+| | |
+|---|---|
+| 👁️ **Observation** | Une page **« Connectez-vous à votre compte »** sur fond de polygones sombres, avec le titre **PLATEFORME**, les champs « Nom d'utilisateur ou adresse e-mail » et « Mot de passe » (avec bouton pour l'afficher) et un bouton bleu **« Se connecter »**. |
+| 🧠 **Interprétation** | L'utilisateur est redirigé vers **Keycloak** : l'application ne voit jamais le mot de passe, elle reçoit uniquement un **jeton JWT** (OAuth2 / OpenID Connect). C'est le standard de l'industrie, et la page est déjà personnalisée aux couleurs du projet. |
+| 🎓 **Compétence** | Délégation de l'authentification, OAuth2 / OIDC |
 
----
+### Étape 2 · Page d'accueil : dépôt d'un PDF
 
-### 2. Sélection de la voix et de la langue
-![Choix de la voix](image/langue.png)
+<p align="center">
+  <img src="image/plateforme.png" alt="Page d'accueil : conversion d'un PDF" width="85%">
+</p>
 
-**Analyse** : Les menus déroulants affichent clairement les options (Français, Anglais, Espagnol, Allemand, Italien).  
-**Interprétation** : L'utilisateur peut personnaliser l'expérience selon ses besoins (par exemple, un document français traduit en anglais avec une voix anglaise).
+| | |
+|---|---|
+| 👁️ **Observation** | Une barre de navigation affiche **« Bonjour, Martin »** et trois boutons : **Télécharger**, **Mes livres** et **Déconnexion** (en rouge). Au centre, **« Convertir un PDF en Livre Audio »** avec un sélecteur de fichier (« Aucun fichier choisi ») et un bouton **« Convertir en audio »**, qui apparaît atténué. |
+| 🧠 **Interprétation** | L'interface est volontairement **minimale** : un seul geste (choisir un fichier). Le prénom affiché vient de la session authentifiée. Le bouton atténué indique qu'aucune action n'est possible tant qu'aucun fichier n'est choisi. Cette capture correspond à une **première version** : les choix de voix et de langue n'y figurent pas encore (ils apparaissent à l'étape suivante). |
+| 🎓 **Compétence** | Interface Angular épurée, état de l'utilisateur connecté |
 
----
+### Étape 3 · Choix de la voix et de la langue
 
-### 3. Conversion réussie
-![Conversion réussie](image/languevraie.png)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Voix anglaise, texte original</b><br><br>
+      <img src="image/langue.png" alt="Voix Anglais (Guy), langue Français (original)" width="100%"><br><br>
+      Fichier <code>Reseau.pdf</code>, voix <b>« Anglais (Guy) »</b>, langue de traduction <b>« Français (original) »</b>. Message : <i>« Livre sauvegardé avec 2 chapitres ! »</i>
+    </td>
+    <td width="50%" valign="top">
+      <b>Voix française, traduction anglaise</b><br><br>
+      <img src="image/languevraie.png" alt="Voix Français (Denise), langue Anglais" width="100%"><br><br>
+      Même fichier, voix <b>« Français (Denise) »</b>, langue de traduction <b>« Anglais »</b>. Même message de succès, avec la barre de navigation (« Bonjour, Martin »).
+    </td>
+  </tr>
+</table>
 
-**Analyse** : Le message "Livre sauvegardé avec 2 chapitres !" confirme le succès de l'opération.  
-**Interprétation** : Le découpage en chapitres permet de gérer des PDF longs sans saturer le serveur.
+| | |
+|---|---|
+| 🧠 **Interprétation** | Les deux listes déroulantes rendent la **personnalisation** possible : la voix (par exemple « Denise » ou « Guy ») et la langue de destination parmi cinq. Le message de succès confirme que la conversion s'est terminée et que le document a été **découpé en 2 chapitres**, ce qui évite de traiter un PDF long en un seul bloc. |
+| ⚠️ **À corriger** | **Dans les deux captures, la voix ne correspond pas à la langue du texte lu** : une voix anglaise lit un texte français (capture de gauche), et une voix française lit un texte traduit en anglais (capture de droite). Une voix lit mal une langue qui n'est pas la sienne. Les deux listes sont indépendantes, alors que la voix devrait **dépendre** de la langue choisie (voir l'analyse critique). |
+| 🎓 **Compétence** | Pipeline de traduction et synthèse vocale, découpage en chapitres |
 
----
+### Étape 4 · Bibliothèque : « Mes livres audio »
 
-### 4. Mes livres audio
-![Mes livres](image/livres-audio.png)
+<p align="center">
+  <img src="image/livres-audio.png" alt="Mes livres audio" width="85%">
+</p>
 
-**Analyse** : Chaque livre est affiché avec ses chapitres et un lecteur audio intégré. L'utilisateur peut écouter directement dans le navigateur.  
-**Interprétation** : L'expérience utilisateur est fluide, sans téléchargement supplémentaire.
+| | |
+|---|---|
+| 👁️ **Observation** | Le titre **« Mes Livres Audio »** avec trois cartes, toutes intitulées **« Réseau.pdf »**, avec la mention **« Langue : fr »** et un **lecteur audio intégré** de durée **0:52** chacune. |
+| 🧠 **Interprétation** | L'utilisateur écoute directement **dans le navigateur**, sans rien télécharger. Les trois cartes identiques viennent de **trois conversions successives du même fichier** : le système ne détecte pas les doublons. « Langue : fr » correspond à la **langue d'origine** du document (champ `originalLanguage` du modèle de données), pas à celle de l'audio produit. Chaque carte n'affiche qu'**un seul lecteur**, alors que la conversion annonçait deux chapitres. |
+| ⚠️ **À corriger** | Détecter les doublons, afficher **la langue et la voix de l'audio**, **lister les chapitres** d'un livre, retirer l'extension « .pdf » du titre. |
+| 🎓 **Compétence** | Persistance par utilisateur, lecture audio dans le navigateur |
 
----
+### Étape 5 · Application mobile (Flutter)
 
-### 5. Suppression d'un livre
-![Suppression](image/test.png)
+<p align="center">
+  <img src="image/mobile.png" alt="Application mobile Flutter" width="85%">
+</p>
 
-**Analyse** : Le bouton "Supprimer" permet de nettoyer la bibliothèque.  
-**Interprétation** : La gestion des droits (seul le propriétaire peut supprimer) est assurée par Keycloak.
+| | |
+|---|---|
+| 👁️ **Observation** | Un écran d'accueil avec une icône de casque, le titre **« Plateforme Audio »** et un bouton **« Se connecter avec Keycloak »**. |
+| 🧠 **Interprétation** | L'application mobile utilise **la même authentification** que le web (Flutter AppAuth, flux OAuth2) et donc le même backend. Cette capture montre **l'écran de connexion uniquement** : elle ne prouve pas à elle seule que toutes les fonctions du web sont disponibles sur mobile. |
+| ⚠️ **À compléter** | Ajouter des captures du mobile après connexion (dépôt d'un PDF, bibliothèque, lecteur) pour démontrer l'équivalence avec le web. |
+| 🎓 **Compétence** | Développement mobile multiplateforme, OAuth2 mobile |
 
----
+### Étape 6 · Coulisses : Keycloak
 
-### 6. Page de connexion Keycloak
-![Login Keycloak](image/login.png)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Le realm « plateforme »</b><br><br>
+      <img src="image/home.png" alt="Console Keycloak : Bienvenue sur plateforme" width="100%"><br><br>
+      L'écran <i>« Bienvenue sur plateforme »</i> de la console d'administration, avec les menus <b>Clients, Client scopes, Realm roles, Users, Groups, Sessions, Events</b> et <b>Realm settings</b>.
+    </td>
+    <td width="50%" valign="top">
+      <b>Liste des clients (realm master)</b><br><br>
+      <img src="image/keycloak.png" alt="Liste des clients Keycloak" width="100%"><br><br>
+      Sept clients OpenID Connect : <code>compte</code>, <code>console de compte</code>, <code>admin-cli</code>, <code>courtier</code>, <code>master-realm</code>, <code>plateforme-realm</code>, <code>console d'administration de sécurité</code>.
+    </td>
+  </tr>
+</table>
 
-**Analyse** : L'utilisateur est redirigé vers Keycloak pour s'authentifier.  
-**Interprétation** : La sécurité est déléguée à un standard de l'industrie (OAuth2/JWT).
+| | |
+|---|---|
+| 🧠 **Interprétation** | Le projet utilise un **realm dédié** (`plateforme`), séparé du realm d'administration par défaut (`master`). Le client `plateforme-realm` est un client technique créé automatiquement par Keycloak pour gérer ce realm depuis le realm master. La console est en français et accessible sur `localhost:8081`. |
+| ⚠️ **À compléter** | La capture de droite montre les clients **par défaut du realm master**, pas ceux de l'application (`backend-api` et `frontend-web`). Pour démontrer votre configuration, faites une capture de la liste des clients **du realm `plateforme`**. |
+| 🎓 **Compétence** | Administration de Keycloak, realms, clients, utilisateurs |
 
----
+### Étape 7 · Infrastructure Docker
 
-### 7. Interface d'administration Keycloak
-![Keycloak Admin](image/keycloak.png)
+<p align="center">
+  <img src="image/docker.png" alt="Docker Desktop" width="85%">
+</p>
 
-**Analyse** : Configuration des realms, clients et utilisateurs.  
-**Interprétation** : Keycloak offre une gestion centralisée et sécurisée des identités.
+| | |
+|---|---|
+| 👁️ **Observation** | Docker Desktop affiche le projet **« infrastructure »** en cours d'exécution (pastille verte, CPU 0,42 %), avec une utilisation globale d'environ **0,3 % du CPU** et **977,5 Mo de mémoire sur 7,58 Go**. D'autres éléments sont arrêtés : un projet **« clinique »**, un conteneur `ubuntu` et un conteneur `hello-world`. |
+| 🧠 **Interprétation** | L'infrastructure (PostgreSQL et Keycloak) tourne dans un **projet Docker Compose** qui consomme **moins de 1 Go de mémoire** : elle se lance sur un portable. Les éléments arrêtés ne font pas partie de ce projet (anciens tests et autre projet), ils apparaissent dans la capture parce qu'ils partagent la même machine. |
+| ⚠️ **À corriger** | Nettoyer les conteneurs de test avant la capture, ou la recadrer sur le projet « infrastructure ». |
+| 🎓 **Compétence** | Conteneurisation, Docker Compose |
 
----
+### Étape 8 · Structure du frontend Angular
 
-### 8. Conteneurs Docker
-![Docker](image/docker.png)
+<p align="center">
+  <img src="image/frontend.png" alt="Génération des composants Angular" width="85%">
+</p>
 
-**Analyse** : PostgreSQL et Keycloak tournent dans des conteneurs Docker.  
-**Interprétation** : L'infrastructure est reproductible et facile à déployer.
+| | |
+|---|---|
+| 👁️ **Observation** | Un terminal dans `frontend-web/frontend` exécute `npx ng generate component` pour trois composants : **`components/navbar`**, **`pages/home`** et **`pages/books`**. Chacun reçoit quatre fichiers : `.ts`, `.html`, `.scss` et `.spec.ts`. |
+| 🧠 **Interprétation** | L'interface est organisée en **composants réutilisables** : une barre de navigation partagée et deux pages (accueil et livres), correspondant aux écrans « Convertir » et « Mes livres ». Chaque composant vient avec son **fichier de test**. Les noms de fichiers sans suffixe `.component` correspondent aux conventions d'Angular 20. |
+| ⚠️ **À remplacer** | Cette capture montre de la **génération de code**, pas de l'application : elle illustre surtout un début de projet. Une capture de l'arborescence `src/app/` ou des tests qui passent serait plus parlante. |
+| 🎓 **Compétence** | Architecture Angular modulaire, composants, tests unitaires |
 
----
+### Étape 9 · Suppression d'un livre
 
-### 9. Application mobile (Flutter)
-![Mobile](image/mobile.png)
+<p align="center">
+  <img src="image/test.png" alt="Suppression d'un livre" width="85%">
+</p>
 
-**Analyse** : L'application Flutter reprend les mêmes fonctionnalités que le Web.  
-**Interprétation** : La cohérence de l'expérience utilisateur est assurée sur toutes les plateformes.
+| | |
+|---|---|
+| 👁️ **Observation** | Capture de la suppression d'un livre depuis la bibliothèque. |
+| 🧠 **Interprétation** | La suppression est **réservée au propriétaire** du livre : le backend compare l'identité du jeton JWT au propriétaire enregistré en base. |
+| ⚠️ **À vérifier** | Je n'ai pas pu examiner cette capture : relisez ce commentaire pour qu'il corresponde à ce qu'elle montre. Les cartes de « Mes livres audio » (étape 4) n'affichent pas de bouton « Supprimer » : précisez où il se trouve. |
 
----
+## ✅ Ce que les captures démontrent
 
-### 10. Interface Angular (développement)
-![Frontend](image/frontend.png)
+| Capacité | Illustrée par |
+|----------|---------------|
+| Authentification déléguée (OAuth2 / OIDC) | Étape 1 |
+| Parcours utilisateur en un geste | Étape 2 |
+| Personnalisation de la voix et de la langue | Étape 3 |
+| Conversion bout en bout et découpage en chapitres | Étape 3 (« 2 chapitres ») |
+| Bibliothèque personnelle avec lecteur intégré | Étape 4 |
+| Client mobile partageant la même authentification | Étape 5 |
+| Gestion d'un realm Keycloak dédié | Étape 6 |
+| Infrastructure légère et reproductible | Étape 7 (< 1 Go de mémoire) |
+| Frontend structuré en composants testables | Étape 8 |
 
-**Analyse** : Les composants Angular sont générés et organisés.  
-**Interprétation** : L'architecture frontend est modulaire et maintenable.
+## 🧪 Contrôle de cohérence
 
----
+Ce tableau compare **ce que le projet annonce** avec **ce que les captures montrent**.
 
-## 📊 Résultats et interprétations
+| Affirmation | Ce que montrent les captures | Verdict |
+|-------------|------------------------------|:-------:|
+| Page d'accueil avec choix de voix et de langue | `plateforme.png` n'affiche que le fichier et le bouton ; les menus apparaissent dans `langue.png` et `languevraie.png` | ⚠️ Versions différentes |
+| « Livre sauvegardé avec 2 chapitres » | Les trois cartes de la bibliothèque affichent chacune un seul lecteur | ⚠️ Chapitres non listés |
+| Voix adaptée à la langue de destination | Voix anglaise + texte français, puis voix française + texte anglais | ❌ Incohérence |
+| Application mobile avec les mêmes fonctions | Seul l'écran de connexion est montré | ⚠️ Non démontré |
+| Clients `backend-api` et `frontend-web` configurés | La liste montre les clients par défaut du realm master | ⚠️ Non démontré |
+| Livres sans doublon | Trois livres identiques « Réseau.pdf » | ❌ Doublons possibles |
+| Conteneurs PostgreSQL et Keycloak | Un projet Compose « infrastructure » en cours d'exécution | ✅ Cohérent |
 
-- **Temps de conversion** : Environ 10 à 30 secondes pour un PDF de 2 Mo (dépend de la longueur du texte).
-- **Qualité audio** : Voix naturelles (Edge-TTS) très proches de l'humain.
-- **Traduction** : Fonctionnelle, mais dépend de la disponibilité de Google Translate (peut être limitée en cas de quota).
-- **Sécurité** : Aucune faille détectée (tokens JWT valides, accès restreint aux propriétaires).
-- **Expérience utilisateur** : Interface intuitive, temps de chargement rapide.
+## 🔬 Analyse critique
 
----
+Un projet de ce type ne se juge pas seulement à ses réussites. Voici les points faibles observés, leur cause probable et le correctif prévu.
 
-## 🛠️ Installation et lancement
+| Constat | Où | Cause probable | Correctif prévu |
+|---------|-----|----------------|-----------------|
+| **Voix qui ne correspond pas à la langue** | Étape 3 | Deux listes déroulantes indépendantes | Filtrer les voix selon la langue de destination, ou choisir automatiquement une voix par défaut |
+| **Doublons dans la bibliothèque** | Étape 4 | Aucun contrôle à l'import | Calculer une empreinte (hash) du fichier, de la voix et de la langue ; proposer de réutiliser l'existant |
+| **Langue de l'audio non enregistrée** | Étape 4 (`Langue : fr`) | Le modèle ne stocke que `originalLanguage` | Ajouter `targetLanguage` et `voice` au livre |
+| **Chapitres non affichés** | Étape 4 | Une carte, un lecteur | Lister les chapitres de chaque livre avec leur propre lecteur |
+| **Texte envoyé à des services externes** | Chaîne de traitement | Deep-Translator utilise Google Translate, Edge-TTS utilise un service en ligne de Microsoft | Le contenu du PDF **quitte la machine** : à ne pas utiliser sur des documents confidentiels. Alternative locale : un modèle de traduction (Argos, NLLB) et une voix locale (Piper, Coqui) |
+| **Dépendance à des services non officiels** | Chaîne de traitement | Ces bibliothèques s'appuient sur des interfaces non garanties | Quotas et pannes possibles ; vérifier les conditions d'utilisation avant tout usage commercial |
+| **Configuration Keycloak manuelle** | Installation | Realm et clients créés à la main | Exporter le realm en fichier JSON et l'importer automatiquement au démarrage du conteneur |
+| **Aucun retour pendant la conversion** | Étape 3 | Appel synchrone | Barre de progression ou traitement asynchrone avec suivi d'état |
+| **Pas de preuve de sécurité** | Documentation | Aucun audit ni test d'intrusion | Documenter les protections réelles (jetons, propriétaire du livre) sans affirmer l'absence de faille |
+| **Conteneurs étrangers au projet** | Étape 7 | Environnement Docker partagé | Recadrer la capture ou nettoyer |
+
+> Ces points sont **assumés et documentés** : savoir où s'arrêtent les limites d'un système fait partie de la rigueur attendue.
+
+## 🚀 Installation et lancement
 
 ### Prérequis
-- Java 17+, Node.js 20+, Python 3.10+, Flutter SDK, Docker.
 
-### Étapes
+- Java 17 ou supérieur
+- Node.js 20 ou supérieur
+- Python 3.10 ou supérieur
+- Flutter SDK
+- Docker et Docker Compose
 
-1. **Cloner le projet**
-   ```bash
-   git clone https://github.com/kabangesylvain-ui/plateforme-audio.git
-   cd plateforme-audio
-2.Lancer l'infrastructure
+<details open>
+<summary><b>📦 Étapes d'installation</b></summary>
 
+**1. Cloner le dépôt**
+
+```bash
+git clone https://github.com/kabangesylvain-ui/plateforme-audio.git
+cd plateforme-audio
+```
+
+**2. Lancer l'infrastructure (PostgreSQL et Keycloak)**
+
+```bash
 cd infrastructure
 docker compose up -d
+```
 
-3. Configurer Keycloak
+**3. Configurer Keycloak** (console : http://localhost:8081)
 
-Créer un realm plateforme.
-Créer un client backend-api (confidentiel) et frontend-web (public).
-Ajouter les URLs de redirection : http://localhost:4200/* et http://localhost:*.
+| Élément | Valeur |
+|---------|--------|
+| Realm | `plateforme` |
+| Client `backend-api` | Confidentiel |
+| Client `frontend-web` | Public |
+| URL de redirection | `http://localhost:4200/*` et `http://localhost:*` |
+| Utilisateur de test | À créer dans le realm (par exemple « Martin ») |
 
-4.Lancer le backend
+**4. Lancer le backend (Spring Boot, port 8082)**
 
+```bash
 cd backend
 ./gradlew bootRun
+```
 
-6.Lancer le service IA
+**5. Lancer le service IA (FastAPI, port 8000)**
 
+```bash
 cd ai-service
 python -m venv venv
+
+# Windows (Git Bash)
 source venv/Scripts/activate
+# macOS / Linux
+source venv/bin/activate
+
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
+```
 
-7. Lancer le frontend Angular
+**6. Lancer le frontend web (Angular, port 4200)**
 
+```bash
 cd frontend-web/frontend
 npm install
 npm start
+```
 
-8. Lancer l'application Flutter
+**7. Lancer l'application mobile (Flutter)**
 
+```bash
 cd mobile/plateforme_mobile
 flutter pub get
 flutter run -d chrome
+```
 
-🧪 Technologies utilisées
-Backend : Spring Boot 4.2, Spring Security, JPA/Hibernate, PostgreSQL
+</details>
 
-Frontend : Angular 20, Bootstrap, Keycloak Angular
+> La traduction et la synthèse vocale nécessitent **une connexion internet** (voir l'analyse critique).
 
-Service IA : FastAPI, PyMuPDF, Edge-TTS, Deep-Translator
+## 📁 Structure du projet
 
-Mobile : Flutter, Flutter AppAuth, Just Audio
+<details>
+<summary><b>Afficher l'arborescence</b></summary>
 
-Infrastructure : Docker, Keycloak
+```
+plateforme-audio/
+├── backend/                       # API Spring Boot (livres, chapitres, utilisateurs)
+├── ai-service/                    # Service FastAPI (PDF, traduction, synthèse vocale)
+├── frontend-web/frontend/         # Application Angular
+├── mobile/plateforme_mobile/      # Application Flutter
+├── infrastructure/                # Docker Compose (PostgreSQL, Keycloak)
+├── image/                         # Captures d'écran du README
+├── .gitignore
+└── README.md
+```
 
-👤 Auteur et licence
-Kabange Sylvain - GitHub
+</details>
 
-Ce projet est sous licence MIT.
+## 🧰 Technologies
+
+| Domaine | Outils |
+|---------|--------|
+| **Backend** | Spring Boot, Spring Security, JPA / Hibernate, PostgreSQL |
+| **Service IA** | FastAPI, PyMuPDF, Deep-Translator, Edge-TTS |
+| **Frontend web** | Angular 20, Bootstrap, Keycloak Angular |
+| **Mobile** | Flutter, Flutter AppAuth, Just Audio |
+| **Authentification** | Keycloak, OAuth2 / OpenID Connect, JWT |
+| **Infrastructure** | Docker, Docker Compose |
+
+## 🏆 Compétences démontrées
+
+- **Architecture microservices** : plusieurs services dans trois langages qui communiquent par API REST
+- **Sécurité moderne** : OAuth2 / OIDC avec Keycloak, jetons JWT, ressources réservées à leur propriétaire
+- **Développement full stack et mobile** : Spring Boot, Angular, Flutter
+- **Traitement de documents** : extraction de texte PDF, traduction, synthèse vocale
+- **Conteneurisation** : infrastructure reproductible avec Docker Compose
+- **Esprit critique** : incohérences identifiées, limites de confidentialité et dépendances externes documentées
+
+## 🚧 Limites et perspectives
+
+**Limites**
+
+- Le contenu des PDF est envoyé à des **services en ligne** (traduction et voix) : ne convient pas à des documents confidentiels.
+- Les bibliothèques de traduction et de voix reposent sur des **interfaces non officielles**, soumises à des quotas et à des changements.
+- La **voix n'est pas liée à la langue** choisie, ce qui peut produire un audio peu naturel.
+- Les temps de conversion ne sont **pas mesurés de façon systématique** : ils dépendent de la longueur du texte et de la connexion.
+- Aucun **audit de sécurité** n'a été réalisé.
+
+**Perspectives**
+
+- Lier automatiquement la voix à la langue de destination
+- Détecter les doublons et enregistrer la langue et la voix de chaque audio
+- Afficher les chapitres et une barre de progression pendant la conversion
+- Remplacer les services en ligne par des modèles **locaux** (traduction et voix)
+- Importer automatiquement la configuration Keycloak (export du realm en JSON)
+- Mesurer les temps de conversion sur un échantillon de PDF de tailles différentes
+- Ajouter des tests automatisés et une chaîne d'intégration continue
+- Déployer l'ensemble des services avec un seul `docker compose`
+
+## 📄 Licence
+
+Ce projet est distribué sous licence **MIT**.
 
 ---
 
-### 📤 Mettre à jour sur GitHub
+<div align="center">
 
-```bash
-git add README.md
-git commit -m "Ajout des badges de technologies en haut du README"
-git push
+### 👤 Auteur
+
+**Sylvain Kabange Mbuya** · Master 2 Big Data & Data Science Engineering
+
+[![GitHub](https://img.shields.io/badge/GitHub-kabangesylvain--ui-181717?logo=github)](https://github.com/kabangesylvain-ui)
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2575fc,100:6a11cb&height=100&section=footer" alt="" width="100%">
+
+</div>
