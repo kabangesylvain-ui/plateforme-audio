@@ -9,7 +9,6 @@ Thumbs.db
 
 # Fichiers de test
 *.pdf
-image/
 
 # Backend (Java)
 backend/target/
