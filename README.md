@@ -2,6 +2,16 @@
 
 > **Une solution complète de conversion PDF → Audio avec traduction automatique et synthèse vocale.**
 
+![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-20-DD0031?style=for-the-badge&logo=angular&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.100-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![Keycloak](https://img.shields.io/badge/Keycloak-24-4A90E2?style=for-the-badge&logo=keycloak&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
 ![Bannière](image/plateforme.png)
 
 ---
@@ -190,8 +200,7 @@ Un utilisateur peut avoir plusieurs livres, et un livre contient plusieurs chapi
    ```bash
    git clone https://github.com/kabangesylvain-ui/plateforme-audio.git
    cd plateforme-audio
-
-   Lancer l'infrastructure
+Lancer l'infrastructure
 
 bash
 cd infrastructure
@@ -245,6 +254,11 @@ Kabange Sylvain - GitHub
 
 Ce projet est sous licence MIT.
 
-text
+---
 
---
+### 📤 Mettre à jour sur GitHub
+
+```bash
+git add README.md
+git commit -m "Ajout des badges de technologies en haut du README"
+git push
