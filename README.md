@@ -200,44 +200,42 @@ Un utilisateur peut avoir plusieurs livres, et un livre contient plusieurs chapi
    ```bash
    git clone https://github.com/kabangesylvain-ui/plateforme-audio.git
    cd plateforme-audio
-Lancer l'infrastructure
+2.Lancer l'infrastructure
 
-bash
 cd infrastructure
 docker compose up -d
-Configurer Keycloak
+
+3. Configurer Keycloak
 
 Créer un realm plateforme.
-
 Créer un client backend-api (confidentiel) et frontend-web (public).
-
 Ajouter les URLs de redirection : http://localhost:4200/* et http://localhost:*.
 
-Lancer le backend
+4.Lancer le backend
 
-bash
 cd backend
 ./gradlew bootRun
-Lancer le service IA
 
-bash
+6.Lancer le service IA
+
 cd ai-service
 python -m venv venv
 source venv/Scripts/activate
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
-Lancer le frontend Angular
 
-bash
+7. Lancer le frontend Angular
+
 cd frontend-web/frontend
 npm install
 npm start
-Lancer l'application Flutter
 
-bash
+8. Lancer l'application Flutter
+
 cd mobile/plateforme_mobile
 flutter pub get
 flutter run -d chrome
+
 🧪 Technologies utilisées
 Backend : Spring Boot 4.2, Spring Security, JPA/Hibernate, PostgreSQL
 
